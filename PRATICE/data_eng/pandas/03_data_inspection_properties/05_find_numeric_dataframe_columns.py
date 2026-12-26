@@ -10,9 +10,45 @@ Source: Sheet #22
 
 import pandas as pd
 
-# TODO: Write your solution here.
+# Create the DataFrame from the given inputs and apply the specified column types.
+# Use `select_dtypes()` to keep only numeric columns.
 
 
-if __name__ == "__main__":
-    # TODO: Add example tests here.
-    pass
+def find_numeric_dataframe_columns(data, columns, types):
+    # Write your code here
+    df = pd.DataFrame(data, columns=columns)
+
+    type_maping = dict(zip(columns, types))
+
+    df = df.astype(type_maping)
+
+    numeric_df = df.select_dtypes(include="number")
+    return numeric_df.columns.tolist()
+
+
+print(
+    find_numeric_dataframe_columns(
+        data=[
+            [101, 45000, 2],
+            [102, 62000, 4],
+            [103, 38000, 1],
+            [104, 70000, 6],
+            [105, 52000, 3],
+            [106, 48000, 2],
+            [107, 80000, 8],
+            [108, 39000, 1],
+            [109, 56000, 4],
+            [110, 65000, 5],
+        ],
+        columns=["EmployeeID", "Salary", "Experience"],
+        types=["int64", "float64", "string"],
+    )
+)
+
+print(
+    find_numeric_dataframe_columns(
+        data=[[301, 85, 92]],
+        columns=["StudentID", "Marks", "Attendance"],
+        types=["string", "string", "string"],
+    )
+)

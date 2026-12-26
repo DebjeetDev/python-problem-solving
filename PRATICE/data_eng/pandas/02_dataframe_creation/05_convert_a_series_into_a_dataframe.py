@@ -10,9 +10,19 @@ Source: Sheet #12
 
 import pandas as pd
 
-# TODO: Write your solution here.
+# Create a Series from the numbers.
+# Convert the Series into a named DataFrame column and return the rows.
 
 
-if __name__ == "__main__":
-    # TODO: Add example tests here.
-    pass
+def convert_series_to_dataframe(nums, column):
+    # Write your code here
+    s = pd.Series(nums)
+    df = s.to_frame(name=column)
+    return df.to_numpy().tolist()
+
+
+print(
+    convert_series_to_dataframe(
+        nums=[12, 7, 25, 0, 19, 4, 33, 8, 12, 5], column="Points"
+    )
+)
